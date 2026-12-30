@@ -1,18 +1,18 @@
 {% set name = "empty-files" %}
-{% set version = "0.0.9" %}
+{% set version = "0.0.10" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/empty-files-{{ version }}.tar.gz
-  sha256: 22e74de327271ef9592a661aaa53bb1d5fa6cfd539dac7315625c8b30b7292ae
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: e9ed8216dd9cbd1f1c6bcdfa02ecb93c3321281ced43643263b8a9ef04f86122
 
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 1
+  number: 0
 
 requirements:
   host:
